@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenDefault — No Cutlery by Default Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">GREENDEFAULT</div>
+      <div class="badge">No Extras by Default • Opt-In Only</div>
+    </header>
+
+    <div class="stepper" id="stepper">
+      <button class="step-btn active" data-step="0">1. Cart</button>
+      <button class="step-btn" data-step="1">2. Defaults</button>
+      <button class="step-btn" data-step="2">3. Choose</button>
+      <button class="step-btn" data-step="3">4. Review</button>
+      <button class="step-btn" data-step="4">5. Confirm</button>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <!-- Step 1: Cart -->
+        <div class="stage active" data-stage="0">
+          <h2>1. Review Your Cart</h2>
+          <p class="subtext">Essential food items are included. Unwanted single-use extras are not added automatically.</p>
+          <div class="item-row">
+            <div>
+              <strong>Paneer Tikka Bowl</strong>
+              <div class="toggle-desc">Essential food packaging included</div>
+            </div>
+            <span>₹240</span>
+          </div>
+          <div class="item-row">
+            <div>
+              <strong>Cold Coffee (250 ml)</strong>
+              <div class="toggle-desc">Essential spill-proof cup included</div>
+            </div>
+            <span>₹120</span>
+          </div>
+          <div class="actions">
+            <span></span>
+            <button class="btn btn-primary" data-next="1">Next: See Defaults →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Defaults -->
+        <div class="stage" data-stage="1">
+          <h2>2. Default Preferences Are OFF</h2>
+          <p class="subtext">Optional items start switched <strong>OFF</strong> to cut avoidable waste. You stay in full control.</p>
+          <div class="toggle-card">
+            <div>
+              <div class="toggle-title">Disposable Cutlery</div>
+              <div class="toggle-desc">Default: OFF</div>
+            </div>
+            <span class="status-label">OFF</span>
+          </div>
+          <div class="toggle-card">
+            <div>
+              <div class="toggle-title">Extra Sauce Sachets</div>
+              <div class="toggle-desc">Default: OFF</div>
+            </div>
+            <span class="status-label">OFF</span>
+          </div>
+          <div class="toggle-card">
+            <div>
+              <div class="toggle-title">Additional Packaging</div>
+              <div class="toggle-desc">Default: OFF</div>
+            </div>
+            <span class="status-label">OFF</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" data-next="0">← Back</button>
+            <button class="btn btn-primary" data-next="2">Next: Choose Extras →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Choose -->
+        <div class="stage" data-stage="2">
+          <h2>3. Choose Only What You Need</h2>
+          <p class="subtext">Turn ON any optional item you actually need for this order.</p>
+
+          <div class="toggle-card">
+            <div>
+              <div class="toggle-title">Disposable Cutlery (+₹5)</div>
+              <div class="toggle-desc">Spoon & fork set</div>
+            </div>
+            <div class="switch-wrap">
+              <span class="status-label" id="label-cutlery">OFF</span>
+              <input type="checkbox" class="switch" id="opt-cutlery" />
+            </div>
+          </div>
+
+          <div class="toggle-card">
+            <div>
+              <div class="toggle-title">Extra Sauce Sachets (+₹10)</div>
+              <div class="toggle-desc">Ketchup & chili dips</div>
+            </div>
+            <div class="switch-wrap">
+              <span class="status-label" id="label-sachets">OFF</span>
+              <input type="checkbox" class="switch" id="opt-sachets" />
+            </div>
+          </div>
+
+          <div class="toggle-card">
+            <div>
+              <div class="toggle-title">Additional Packaging (+₹15)</div>
+              <div class="toggle-desc">Extra carry bag & wrap</div>
+            </div>
+            <div class="switch-wrap">
+              <span class="status-label" id="label-packaging">OFF</span>
+              <input type="checkbox" class="switch" id="opt-packaging" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-secondary" data-next="1">← Back</button>
+            <button class="btn btn-primary" data-next="3">Next: Review Order →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Review -->
+        <div class="stage" data-stage="3">
+          <h2>4. Review Preferences</h2>
+          <p class="subtext">Your choices are visible and reversible before confirming.</p>
+          <div id="review-details" class="item-row review-box"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" data-next="2">← Edit Choices</button>
+            <button class="btn btn-primary" id="confirm-btn">Confirm Order</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Confirm -->
+        <div class="stage" data-stage="4">
+          <h2>5. Simulated Order Confirmation</h2>
+          <p class="subtext">Demo prototype confirmation (not a live food delivery service).</p>
+          <div class="confirm-banner" id="confirmation-box"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" id="reset-btn">Start New Demo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Order Summary -->
+      <aside class="summary-box">
+        <h3>Live Order Summary</h3>
+        <div class="summary-line">
+          <span>Food Subtotal</span>
+          <strong>₹360</strong>
+        </div>
+        <div class="summary-line">
+          <span>Optional Extras</span>
+          <strong id="extras-cost">₹0</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="summary-line">
+          <span><strong>Total</strong></span>
+          <strong id="total-cost">₹360</strong>
+        </div>
+        <div class="pill-list" id="selected-extras-text">
+          Selected extras: None (Low-waste default active)
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
